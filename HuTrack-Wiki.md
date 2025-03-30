@@ -5,6 +5,6 @@ HuTrack is a tool designed to facilitate the playback of music composed in Defle
 
 
 - [Considerations for Music Generation](MusicGeneration)
-- [Conversion Guide](Conversion Guide)
+- [Conversion Guide](ConversionGuide)
 - [Including in Projects](Install)
 - [Library Functions](Library)
