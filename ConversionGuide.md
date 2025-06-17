@@ -1,7 +1,7 @@
 <html>
 <body>
 <!--StartFragment--><h1 data-start="308" data-end="326">Conversion Guide</h1>
-<p data-start="328" data-end="499">This page explains how to convert <strong data-start="362" data-end="375">Deflemask</strong> <code data-start="376" data-end="382">.dmf</code> files into HuTrack-ready assets and automatically generate the <code data-start="446" data-end="456">#include</code> statements for your C code on <strong data-start="487" data-end="498">Windows</strong>.</p>
+<p data-start="328" data-end="499">This page explains how to convert <strong data-start="362" data-end="375">Deflemask</strong> <code data-start="376" data-end="382">.dmf</code> files into HuTrack-ready assets and automatically generate the <code data-start="446" data-end="456">#incasmlabel</code> statements for your C code.</p>
 <hr data-start="501" data-end="504">
 <h2 data-start="506" data-end="522">Prerequisites</h2>
 <ul data-start="524" data-end="810">
@@ -76,10 +76,13 @@ Placeholder	Meaning	Example
 Resulting files
 
 scss
-Copy
+
 .\songs\Jazzya_Main\   (binary data, tables, etc.)
-.\songs\Jazzya_Main.h  (header for C)
+
+
 Batch Conversion Script
+
+
 Most projects convert multiple songs at once. Use the helper script (often named convert_songs.py) in your project root.
 
 What it does
@@ -88,31 +91,5 @@ Deletes any existing song subfolders inside .\songs\.
 
 Runs HuTrackConverter.py on every .dmf it finds in .\songs\.
 
-Creates song_includes.c containing lines like:
+Creates song_includes.c for direct inclusion in C 
 
-c
-Copy
-#include "Jazzya_Main.h"
-#include "BattleTheme.h"
-/* …etc… */
-Typical usage
-
-cmd
-Copy
-C:\MyProject> python convert_songs.py
-Afterward you can play a song directly:
-
-c
-Copy
-extern const Song Jazzya_Main;
-PlaySong(&Jazzya_Main);
-No manual header maintenance required—the script keeps song_includes.c current.
-
-Troubleshooting
-Symptom	Fix
-python is not recognized	Python isn’t on PATH. Re-install and enable Add to PATH or add the install folder manually.
-ModuleNotFoundError for argparse (or similar)	You’re using Python 2.x. Confirm python --version shows 3.x.
-Song plays but repeat is skipped	Start playback with PlaySong, place Repeat (Effect 0B) on Channel 6, and follow the [Music Guidelines](https://github.com/Turboxray/HuTrack/wiki/Home#recommended-practices).
-Skip-to-Pattern (Effect 0D) jumps to row 0 instead of the requested row	Expected. HuTrack always jumps to the first row of the next pattern and ignores the argument. Ensure 0D is on Channel 6.
-
-With Python on your PATH and these commands in hand, converting and integrating music becomes a single-step process—ideal for quick iteration and automated builds.
