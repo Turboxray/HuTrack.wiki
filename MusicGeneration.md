@@ -19,3 +19,12 @@
 - **Check Instrument Settings Carefully**  
   Small tweaks (e.g., volume envelopes, macros) can restore missing audio.  
   Compare a “working” instrument to any silent one to spot differences.
+
+- **Place Repeat (Effect 0B) on Channel 6 and invoke it with `PlaySong`, not `PlayOnce`**  
+  HuTrack processes repeats only when the 0B command is found on the last channel (Channel 6).  
+  Additionally, the engine rewinds correctly **only** if the track is started with the standard `PlaySong` call.  
+  If you start playback with `PlayOnce`, the repeat marker will be ignored and the song will play through just once.
+
+- **Put “Skip to Next Pattern” (Effect 0D) on Channel 6; row argument is ignored**  
+  For consistency with the tracker’s parsing order, the 0D command must also reside on Channel 6.  
+  Be aware that HuTrack always jumps to the start (row 0) of the next pattern, regardless of the argument value you supply in Deflemask; any non-zero row argument is silently discarded.
